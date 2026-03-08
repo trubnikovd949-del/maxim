@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта, Мамочка!</title>
+    <style>
+        /* Основные настройки страницы */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            color: #4a4a4a;
+            overflow-x: hidden; /* Скрываем горизонтальный скролл */
+        }
+
+        /* Экран с кнопкой (Начальный экран) */
+        #start-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            position: fixed; /* Фиксируем, чтобы он перекрывал всё сначала */
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: transform 1s ease-in-out, opacity 1s ease;
+        }
+
+        /* Стиль крутой кнопки */
+        .magic-btn {
+            padding: 20px 40px;
+            font-size: 24px;
+            color: white;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        .magic-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.6);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Основной контент открытки (скрыт изначально) */
+        #card-content {
+            display: none; /* Скрыто до нажатия */
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        /* Заголовки */
+        h1 {
+            color: #d63384;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* Контейнер для видео/гифки */
+        .media-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 30px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            background: #fff;
+        }
+
+        video, img {
+            width: 100%;
+            display: block;
+        }
+
+        /* Декоративные элементы (цветочки) */
+        .flower {
+            font-size: 50px;
+            margin: 10px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Адаптивность для телефонов */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .magic-btn { font-size: 18px; padding: 15px 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ЭКРАН 1: Кнопка -->
+    <div id="start-screen">
+        <h2 style="color: white; margin-bottom: 30px; font-weight: 300;">Для самой лучшей мамы...</h2>
+        <button class="magic-btn" onclick="openCard()">Открыть поздравление 💖</button>
+    </div>
+
+    <!-- ЭКРАН 2: Сама открытка -->
+    <div id="card-content">
+        <div class="flower">🌷</div>
+        <div class="flower">🌸</div>
+        <div class="flower">🌹</div>
+        
+        <h1>С 8 Марта, Мамочка!</h1>
+        
+        <!-- Место для вашего видео -->
+        <div class="media-container">
+            <!-- 
+               ВАЖНО: Замените 'video.mp4' на название вашего файла.
+               Если вы все-таки хотите использовать GIF, замените тег <video> на <img src="image.gif">
+            -->
+            <video autoplay loop muted playsinline>
+                <source src="максим.mp4" type="video/mp4">
+                Ваш браузер не поддерживает видео.
+            </video>
+        </div>
+
+        <div style="background: white; padding: 30px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+            <p>
+                Дорогая мама! Поздравляю тебя с Международным женским днем! <br>
+                Ты — самый родной и любимый человек. Спасибо тебе за твою бесконечную любовь, 
+                заботу и тепло, которое ты даришь каждый день.
+            </p>
+            <p>
+                Желаю тебе крепкого здоровья, море улыбок, радости и чтобы каждый день 
+                приносил только хорошие новости. Пусть весна в душе цветет круглый год!
+            </p>
+            <p style="font-size: 1.5rem; color: #ff6b6b; font-weight: bold;">
+                Люблю тебя! ❤️
+            </p>
+        </div>
+        
+        <br><br><br>
+        <div class="flower">💐</div>
+    </div>
+
+    <script>
+        function openCard() {
+            // 1. Убираем начальный экран (поднимаем его вверх)
+            const startScreen = document.getElementById('start-screen');
+            startScreen.style.transform = 'translateY(-100%)';
+            startScreen.style.opacity = '0';
+
+            // 2. Показываем контент
+            const cardContent = document.getElementById('card-content');
+            cardContent.style.display = 'block';
+
+            // Небольшая задержка для плавного появления (fade-in)
+            setTimeout(() => {
+                cardContent.style.opacity = '1';
+            }, 100);
+        }
+    </script>
+</body>
+</html>
